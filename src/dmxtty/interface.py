@@ -69,7 +69,7 @@ class DMX:
     # which is fine as both may last up to 1s. Don't use send_break(), its
     # tcsendbreak() ignores the duration on Linux and breaks for ~250ms.
     TIME_BREAK = 176 / 1000000
-    TIME_MAB = 8 / 1000000
+    TIME_MAB = 12 / 1000000
 
     START_CODE = 0x00
     MAX_CHANNELS = 512
