@@ -13,7 +13,7 @@ import colorsys
 import time
 from collections.abc import Iterable, Sequence
 
-from .interface import DMX
+from .interface import DMX, to_bytes
 
 Color = tuple[int, int, int]
 """Red, green and blue, each 0..255."""
@@ -115,7 +115,7 @@ def fade(dmx: DMX, values: Iterable[int] | bytes, duration: float, start: int = 
     serial.SerialException
         If the refresh is not running and a transmission fails
     """
-    target = bytes(values)
+    target = to_bytes(values)
     if duration < 0:
         raise ValueError(f"duration must not be negative, got {duration}")
     end = start + len(target) - 1

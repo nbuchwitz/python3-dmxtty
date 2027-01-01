@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import time
+from array import array
 
 import pytest
 import serial
@@ -151,6 +152,23 @@ def test_set_channels_keeps_others(universe):
     assert last_frame()[1] == 7
     assert last_frame()[10:13] == b"\x04\x05\x06"
     assert universe.get_channel(11) == 5
+
+
+def test_values_from_wide_buffer(universe):
+    values = array("H", [1, 2, 3])
+    universe.set_channels(values)
+    assert universe.data[:6] == b"\x01\x02\x03\x00\x00\x00"
+    universe.send_frame(values)
+    assert last_frame()[:7] == b"\x00\x01\x02\x03\x00\x00\x00"
+
+
+def test_single_int_is_rejected(universe):
+    universe.set_channel(1, 7)
+    with pytest.raises(TypeError):
+        universe.set_channels(5)
+    with pytest.raises(TypeError):
+        universe.send_frame(5)
+    assert universe.get_channel(1) == 7
 
 
 def test_set_channels_fills_last_channel(universe):
