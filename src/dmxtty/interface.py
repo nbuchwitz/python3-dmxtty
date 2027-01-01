@@ -240,7 +240,7 @@ class DMX:
         ValueError
             If a value is out of range
         """
-        data = bytes(values)
+        data = to_bytes(values)
         self._check_span(start, len(data))
 
         with self._frame_lock:
@@ -284,7 +284,7 @@ class DMX:
         serial.SerialException
             If the interface is closed or the transmission fails
         """
-        data = bytes(data)
+        data = to_bytes(data)
         if len(data) > self.channels:
             raise ValueError(f"at most {self.channels} channels, got {len(data)}")
 
@@ -491,6 +491,13 @@ class DMX:
             self._initial_rs485_config = None
         finally:
             os.close(fd)
+
+
+def to_bytes(values: Iterable[int] | bytes) -> bytes:
+    """Convert channel values to bytes, one byte per value."""
+    # bytes(values) copies the raw memory of NumPy arrays and turns an int
+    # into that many zeros
+    return bytes(iter(values))
 
 
 def _check_value(value: int, name: str) -> None:
