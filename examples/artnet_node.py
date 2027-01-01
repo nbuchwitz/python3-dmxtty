@@ -183,11 +183,15 @@ def main() -> None:
                     if opcode == OP_DMX and version >= PROTOCOL_VERSION:
                         handle_dmx(packet, outputs)
                     elif opcode == OP_POLL:
-                        ip = local_ip_for(peer)
-                        for index, output in enumerate(outputs.values(), start=1):
-                            reply = poll_reply(output, index, ip, args.name[:17], args.name)
-                            # Art-Net 4 allows a unicast reply to the controller
-                            sock.sendto(reply, (peer, ARTNET_PORT))
+                        try:
+                            ip = local_ip_for(peer)
+                            for index, output in enumerate(outputs.values(), start=1):
+                                reply = poll_reply(output, index, ip, args.name[:17], args.name)
+                                # Art-Net 4 allows a unicast reply to the controller
+                                sock.sendto(reply, (peer, ARTNET_PORT))
+                        except OSError as exc:
+                            # e.g. no route to the controller
+                            print(f"cannot reply to {peer}: {exc}")
 
                 if args.loss == "blackout":
                     now = time.monotonic()
