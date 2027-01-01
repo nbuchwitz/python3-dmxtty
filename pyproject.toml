@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dmxtty"
 description = "DMX512 transmitter for Linux serial interfaces with an RS485 transceiver"
-version = "0.1.0"
+version = "0.1.1"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
